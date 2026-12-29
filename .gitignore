@@ -6,3 +6,7 @@ __pycache__/
 *.pem
 *.key
 .claude/settings.local.json
+answers/
+my_game/
+save.json
+save.json.*

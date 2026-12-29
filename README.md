@@ -4,6 +4,11 @@ A Python coding gym disguised as a text adventure. It teaches algorithms and com
 
 There is no framework and no AI in the game. Answers will be checked by ordinary code: test cases, random inputs, step counts and time limits.
 
+## Who it's for
+
+- Beginners who want computer science foundations, not only syntax
+- Developers preparing for timed technical interviews, or shaking off interview rust
+
 ## Status
 
 Early days. Right now you can walk between two rooms. The answer checker and the challenges are planned: see the milestones in `ROADMAP.md`.
@@ -48,4 +53,8 @@ Commands: `look`, `go north`, `go south`, `who am i`, `quit`.
 
 ## Roadmap
 
-Milestones, lessons and drills are in `ROADMAP.md`.
+Milestones, lessons and drills are in [`ROADMAP.md`](ROADMAP.md).
+
+## Licence
+
+Apache 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

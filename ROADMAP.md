@@ -32,11 +32,11 @@ They can prove it. From a blank file, with no AI and no notes, they can:
 
 ## From first principles
 
-There is no framework. The learner clones the repo and builds the game from a blank file.
+There is no framework. The learner clones the repo, solves challenges from a blank file, and can rebuild the game itself by following the lessons below.
 
 - **Layer 1 uses plain Python only** - no game engine, no third-party packages
 - **Build it before you import it** - write your own stack, queue and heap first, then meet `deque` and `heapq`
-- **The repo gives lessons, drills and checks** - never a finished game to copy
+- **The repo gives the world, lessons and checks** - never model answers. The checker does hold slow reference solutions, so don't peek in `challenges/`
 - **No AI in the game** - the mentor is scripted, and every answer is checked by ordinary code
 
 ---
@@ -256,6 +256,8 @@ Audio is passive reactivation. Hear the pattern on your commute, the muscle memo
 ---
 
 ## Lessons and drills
+
+Work in an empty folder called `my_game` (git ignores it), so you start from a blank file and not from the repo's own code.
 
 Stages 1 and 2 are written. Each later stage's lessons are written as part of its milestone.
 

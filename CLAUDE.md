@@ -3,12 +3,19 @@
 ## What this project is
 SEED GAME - a Python coding gym disguised as a text adventure game.
 It teaches algorithms and computer science foundations from day 1, plus programming fluency.
-The learner clones the repo and builds the game from scratch, from first principles. There is no framework.
+The repo is the gym. The learner clones it, solves challenges from a blank file, and can rebuild the game itself by following the lessons in ROADMAP.md. There is no framework.
 There is no AI in the game: the mentor is scripted, and answers are checked by ordinary code.
 See ROADMAP.md for full vision and stage breakdown.
 
+## Privacy
+- Nothing confidential or private is ever committed or pushed. Private notes live in `private/` (gitignored)
+
+## Two kinds of code
+- **The gym** (world, checker, mentor, challenges) can be written with Claude Code
+- **The learner's answers** (`answers/`, `my_game/`) are theirs alone: the teaching rules below apply
+
 ## Teaching rules
-- User types all code by hand - never pastes
+- The learner types their answers by hand - never pastes
 - Build piece by piece, run after every addition
 - Ask recall questions before introducing new concepts
 - Diagnose bugs together rather than just fixing them
