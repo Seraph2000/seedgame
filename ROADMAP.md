@@ -55,6 +55,7 @@ Plain, predictable code. The same answer always gets the same result.
 - **Random cases** - hundreds of generated inputs, compared with a slow but obviously correct solution
 - **Rules** - facts that must always hold, e.g. a sorted list is in order and has the same items
 - **Efficiency** - count steps as the input grows, so an O(n²) answer fails an O(n log n) challenge
+- **No shortcuts** (planned, Milestone 6) - catch a built-in such as `sorted()` standing in for the algorithm
 - **Time limit** - each answer runs in its own process, so an infinite loop can't freeze the game
 
 Code can't judge a spoken explanation or a system design. For those, the player sees how their own step count grew, picks the Big-O from a list, then marks themselves against a checklist.
@@ -85,7 +86,7 @@ Ten milestones, each planned at 4-6 hours (40-60 hours in total). The hours are 
 | 3 ✓ | **Tougher checks** - edge cases, random cases, step counting | A correct but too-slow answer fails, and says why |
 | 4 ✓ | **The mentor** - scripted NPC, timer, saved personal bests, first mini-boss | You can beat the Stage 1 mini-boss and see your time next session |
 | 5 | **Stacks and strings** - undo, bracket spells | Steps 6.1-6.2 are playable |
-| 6 | **Search, sort, hash maps** - loot and inscriptions | Steps 6.3-6.4 are playable |
+| 6 | **Search, sort, hash maps** - loot and inscriptions | Steps 6.3-6.4 are playable, and using a built-in shortcut such as `sorted()` in place of the algorithm is caught |
 | 7 | **Mazes** - recursion, depth-first and breadth-first search | Steps 6.5-6.6 are playable, and mastering BFS unlocks the compass |
 | 8 | **Locks and costly paths** - backtracking, heaps, Dijkstra | Steps 6.7-6.8 are playable |
 | 9 | **Treasure and the final boss** - dynamic programming, timed mixed set | Steps 6.9-6.10 are playable |
