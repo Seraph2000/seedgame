@@ -15,7 +15,7 @@ Milestones 1-4 of 10 are done. You can walk around three rooms, solve four timed
 
 ## Run it
 
-You need Python 3. Nothing else to install.
+You need Python 3.9 or newer. Nothing else to install.
 
 ```
 python main.py
@@ -29,7 +29,7 @@ Run the tests with `python -m unittest`.
 
 ## Tech spec
 
-**Stack:** Python 3, standard library only. Runs in a terminal, on your own machine.
+**Stack:** Python 3.9+, standard library only. Runs in a terminal, on your own machine.
 
 **Built so far**
 
@@ -39,11 +39,9 @@ Run the tests with `python -m unittest`.
 | `player.py` | `Player`: name, current room, movement |
 | `world.py` | `Room` and `build_world()`: rooms are linked through an `exits` dictionary, forming a graph |
 | `parser.py` | `parse()`: turns `"go north"` into `("go", "north")`. |
-
 | `checker.py` | Runs a player's answer in its own process, with a time limit |
 | `runner.py` | The code inside that process: loads the answer, tries fixed and random cases, counts steps, reports back through a file |
 | `challenges/` | One module per stage, collected in a registry: each challenge has a story, test cases, a slow but correct solution to compare with, and a step limit |
-
 | `mentor.py` | Scripted character who sets challenges, runs the timer and referees boss fights |
 | `progress.py` | Name and personal bests, saved to `save.json` |
 
