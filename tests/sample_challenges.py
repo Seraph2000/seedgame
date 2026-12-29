@@ -1,6 +1,6 @@
 """A made-up challenge, so the tests don't give away any real answers."""
 
-from challenges.base import Challenge
+from challenges.base import Challenge, StepLimit
 
 CHALLENGES = {
     "double": Challenge(
@@ -9,5 +9,9 @@ CHALLENGES = {
         story="Return n doubled.",
         function="double",
         cases=[((0,), 0), ((1,), 2), ((4,), 8)],
+        slow=lambda n: n + n,
+        random_args=lambda rng: (rng.randint(0, 1000),),
+        big_o="O(1)",
+        step_limit=StepLimit((100_000,), 200_000, 50),
     )
 }

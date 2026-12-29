@@ -39,21 +39,20 @@ Run the tests with `python -m unittest`.
 | `parser.py` | `parse()`: turns `"go north"` into `("go", "north")`. |
 
 | `checker.py` | Runs a player's answer in its own process, with a time limit |
-| `runner.py` | The code inside that process: loads the answer, tries the cases, reports back through a file |
-| `challenges/` | One module per stage, collected in a registry: each challenge has a story and test cases |
+| `runner.py` | The code inside that process: loads the answer, tries fixed and random cases, counts steps, reports back through a file |
+| `challenges/` | One module per stage, collected in a registry: each challenge has a story, test cases, a slow but correct solution to compare with, and a step limit |
 
 **Planned**
 
 | Part | Job | How |
 |------|-----|-----|
-| Tougher checks | Random cases and step limits | A slow but correct solution to compare with, and a step counter |
 | `mentor.py` | Scripted character who sets challenges | Text and rules, no AI |
 | Timer and progress | Personal bests, belts, review dates | `time.perf_counter`, saved as JSON |
 
 **Design rules**
 
 - Checks are repeatable: random test inputs use a fixed seed.
-- Efficiency is judged by counting steps, not seconds, so a slow computer isn't penalised.
+- Efficiency is judged by counting steps, not seconds, so a slow computer isn't penalised. A step is one line of the player's code; work hidden inside a built-in like `sum()` isn't counted.
 - Answers run in a separate process, which guards against crashes and infinite loops. It is not a security sandbox, so only run code you trust.
 
 ## Roadmap

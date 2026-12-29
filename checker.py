@@ -17,7 +17,7 @@ TIME_LIMIT = 10  # seconds
 
 @dataclass
 class Result:
-    status: str  # pass, wrong, crash, timeout or missing
+    status: str  # pass, wrong, slow, crash, timeout or missing
     message: str
 
     @property

@@ -48,6 +48,27 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(self.check("def double(n):\n    exit()").status, "crash")
         self.assertEqual(self.check("import os\ndef double(n):\n    os._exit(0)").status, "crash")
 
+    def test_correct_but_slow_answer_says_why(self):
+        slow = "def double(n):\n    t = 0\n    for i in range(n):\n        t += 2\n    return t"
+        result = self.check(slow)
+        self.assertEqual(result.status, "slow")
+        self.assertIn("more than 50 steps", result.message)
+
+    def test_hiding_the_step_limit_does_not_help(self):
+        code = (
+            "def double(n):\n    t = 0\n    try:\n        for i in range(n):\n            t += 2\n"
+            "    except:\n        pass\n    return n * 2"
+        )
+        self.assertEqual(self.check(code).status, "slow")
+
+    def test_random_cases_catch_answers_that_only_know_the_examples(self):
+        result = self.check("def double(n):\n    return {0: 0, 1: 2, 4: 8}.get(n, 0)")
+        self.assertEqual(result.status, "wrong")
+
+    def test_the_same_answer_always_gets_the_same_result(self):
+        code = "def double(n):\n    return n * 2 if n < 500 else 0"
+        self.assertEqual(self.check(code), self.check(code))
+
     def test_missing_function_or_file(self):
         self.assertEqual(self.check("def treble(n):\n    return n * 3").status, "missing")
         self.assertEqual(checker.check("no_such_file.py", "double").status, "missing")
