@@ -1,0 +1,8 @@
+private/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
