@@ -11,7 +11,7 @@ There is no framework and no AI in the game. Answers will be checked by ordinary
 
 ## Status
 
-Early days. Right now you can walk between two rooms. The answer checker and the challenges are planned: see the milestones in `ROADMAP.md`.
+Early days. You can walk between two rooms, and check answers to the first challenges with `python checker.py halvings my_answer.py`. What's next is in `ROADMAP.md`.
 
 ## Run it
 
@@ -38,12 +38,15 @@ Run the tests with `python -m unittest`.
 | `world.py` | `Room` and `build_world()`: rooms are linked through an `exits` dictionary, forming a graph |
 | `parser.py` | `parse()`: turns `"go north"` into `("go", "north")`. |
 
+| `checker.py` | Runs a player's answer in its own process, with a time limit |
+| `runner.py` | The code inside that process: loads the answer, tries the cases, reports back through a file |
+| `challenges/` | One module per stage, collected in a registry: each challenge has a story and test cases |
+
 **Planned**
 
 | Part | Job | How |
 |------|-----|-----|
-| `checker.py` | Runs a player's answer and reports pass, fail, crash or timeout | `subprocess` with a time limit |
-| `challenges/` | One module per challenge: prompt, test cases, slow-but-correct solution, step limit | Plain Python modules in a registry |
+| Tougher checks | Random cases and step limits | A slow but correct solution to compare with, and a step counter |
 | `mentor.py` | Scripted character who sets challenges | Text and rules, no AI |
 | Timer and progress | Personal bests, belts, review dates | `time.perf_counter`, saved as JSON |
 

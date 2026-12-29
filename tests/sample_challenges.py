@@ -1,0 +1,13 @@
+"""A made-up challenge, so the tests don't give away any real answers."""
+
+from challenges.base import Challenge
+
+CHALLENGES = {
+    "double": Challenge(
+        id="double",
+        title="Double",
+        story="Return n doubled.",
+        function="double",
+        cases=[((0,), 0), ((1,), 2), ((4,), 8)],
+    )
+}

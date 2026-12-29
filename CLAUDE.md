@@ -31,6 +31,9 @@ See ROADMAP.md for full vision and stage breakdown.
 - `player.py` - Player class: name, current room, go(), describe()
 - `world.py` - Room class, two connected rooms, exits dictionary
 - `parser.py` - parse() returns (verb, rest)
+- `checker.py` - check() runs an answer in a separate process and returns a Result
+- `runner.py` - the code inside that process
+- `challenges/` - Challenge dataclass in `base.py`, one module per stage, registry in `__init__.py`
 - `tests/` - run with `python -m unittest`
 - `ROADMAP.md` - milestones, stages, lessons and drills
 - `README.md` - what it is, how to run it, tech spec
