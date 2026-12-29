@@ -11,15 +11,13 @@ Learn to be a software engineer by doing:
 2. **Fluency** - manual coding muscle memory, up to timed technical screens (Toptal-style)
 3. **Real-world engineering** - grow the seed into a deployed web app, learning architecture, testing and deployment along the way
 
-Seed Game is a learning tool for people. It is not for training, evaluating or benchmarking AI models.
-
 ---
 
 ## What success looks like
 
 The player has the working knowledge of an informal computer science degree, and can walk into a hard technical interview prepared for any standard round.
 
-They can prove it. From a blank file, with no AI and no notes, they can:
+They can prove it. From a blank file, with no notes and no outside help, they can:
 
 - **Solve** two unseen medium problems in 45 minutes, and make real progress on a hard one
 - **Recognise** which pattern fits an unlabelled problem, and say why
@@ -37,7 +35,7 @@ There is no framework. The learner clones the repo, solves challenges from a bla
 - **Layer 1 uses plain Python only** - no game engine, no third-party packages
 - **Build it before you import it** - write your own stack, queue and heap first, then meet `deque` and `heapq`
 - **The repo gives the world, lessons and checks** - never model answers. The checker does hold slow reference solutions, so don't peek in `challenges/`
-- **No AI in the game** - the mentor is scripted, and every answer is checked by ordinary code
+- **Predictable** - the mentor is scripted, and the same answer always gets the same result
 
 ---
 

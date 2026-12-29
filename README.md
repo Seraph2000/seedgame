@@ -1,15 +1,13 @@
 # Seed Game
 
-A Python coding gym disguised as a text adventure. It teaches algorithms and computer science by having you build things the game needs, from a blank file.
+A low-tech, build-your-own-software learning project. You learn algorithms and computer science by writing Python from a blank file, and a simple text adventure ties the challenges together.
 
-There is no framework and no AI in the game. Answers are checked by ordinary code: test cases, random inputs, step counts and time limits.
+There is no framework, just code in a terminal. Your answers are checked automatically: test cases, random inputs, step counts and time limits.
 
 ## Who it's for
 
 - Beginners who want computer science foundations, not only syntax
 - Developers preparing for timed technical interviews, or shaking off interview rust
-
-It's a learning tool for people. It is not for training, evaluating or benchmarking AI models.
 
 ## Status
 

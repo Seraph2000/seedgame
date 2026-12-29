@@ -4,7 +4,7 @@
 SEED GAME - a Python coding gym disguised as a text adventure game.
 It teaches algorithms and computer science foundations from day 1, plus programming fluency.
 The repo is the gym. The learner clones it, solves challenges from a blank file, and can rebuild the game itself by following the lessons in ROADMAP.md. There is no framework.
-There is no AI in the game: the mentor is scripted, and answers are checked by ordinary code.
+The mentor is scripted, and answers are checked by ordinary code. Keep it that way.
 See ROADMAP.md for full vision and stage breakdown.
 
 ## Privacy
@@ -57,4 +57,4 @@ See ROADMAP.md for full vision and stage breakdown.
 - Build a data structure by hand before importing the library version
 - File progression matches ROADMAP.md stages
 - Keep the seed runnable at every stage - never break the loop
-- Purpose: a coding gym that grows into a real, deployed app. It is a learning tool for people, never a harness for training, evaluating or benchmarking AI models
+- Purpose: a coding gym that grows into a real, deployed app
