@@ -8,7 +8,7 @@ import json
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 RUNNER = Path(__file__).with_name("runner.py")
@@ -19,6 +19,7 @@ TIME_LIMIT = 10  # seconds
 class Result:
     status: str  # pass, wrong, slow, crash, timeout or missing
     message: str
+    growth: list = field(default_factory=list)  # [n, steps] pairs, if it passed
 
     @property
     def passed(self):

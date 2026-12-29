@@ -23,6 +23,8 @@ python main.py
 
 The mentor is in the training hall: `go north`, then `go east`, then `talk`. Pick a challenge with `try halvings`. The game makes a blank file for you: write your answer there in any editor, save it, then type `check`.
 
+When you solve one, the mentor shows how many steps your own code took as the input grew, and asks for its Big O. Type `big o` for a plain guide.
+
 Type `help` to see every command.
 
 Run the tests with `python -m unittest`.

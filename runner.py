@@ -16,6 +16,7 @@ import traceback
 
 
 RANDOM_CASES = 200
+GROWTH_LIMIT = 1_000_000  # give up measuring beyond this many steps
 
 
 class TooManySteps(BaseException):
@@ -126,6 +127,9 @@ def check(answer_path, challenge, progress):
         progress(f"counting steps for {call_text(challenge, challenge.step_limit.args)}")
         check_steps(function, challenge, answer_path)
 
+    progress("measuring how your steps grow")
+    return measure_growth(function, challenge, answer_path)
+
 
 def check_steps(function, challenge, answer_path):
     limit = challenge.step_limit
@@ -145,20 +149,33 @@ def check_steps(function, challenge, answer_path):
     compare(got, limit.expected, limit.args, challenge)
 
 
+def measure_growth(function, challenge, answer_path):
+    """Count the steps this answer takes for each growth input: [[n, steps], ...]."""
+    measured = []
+    try:
+        for n in challenge.growth:
+            with StepCounter(answer_path, GROWTH_LIMIT) as counter:
+                call(function, (n,), challenge, answer_path)
+            measured.append([n, counter.steps])
+    except (Failed, TooManySteps):
+        return []  # only a teaching aid, so never fail an answer over it
+    return measured
+
+
 def main():
     answer_path, challenge_id, result_path, registry = sys.argv[1:]
 
-    def write(status, message):
+    def write(status, message, growth=()):
         with open(result_path, "w", encoding="utf-8") as file:
-            json.dump({"status": status, "message": message}, file)
+            json.dump({"status": status, "message": message, "growth": growth}, file)
 
     challenge = importlib.import_module(registry).ALL[challenge_id]
     try:
-        check(answer_path, challenge, lambda doing: write("running", doing))
+        growth = check(answer_path, challenge, lambda doing: write("running", doing))
     except Failed as failure:
         write(failure.status, str(failure))
     else:
-        write("pass", "Every check passed.")
+        write("pass", "Every check passed.", growth)
 
 
 if __name__ == "__main__":

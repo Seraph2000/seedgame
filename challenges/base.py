@@ -22,6 +22,8 @@ class Challenge:
     random_args: Callable  # takes a random.Random, returns one set of arguments
     skill: str  # what it practises, in plain words
     big_o: str = None  # the cost of a good answer; boss riddles don't ask
+    why: str = ""  # why it has that cost, in one or two plain sentences
+    growth: tuple = ()  # inputs, each about 4 times the last, to show how steps grow
     step_limit: StepLimit = None  # leave out if any correct answer is fast enough
 
 

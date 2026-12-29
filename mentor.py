@@ -7,7 +7,32 @@ from pathlib import Path
 import checker
 from challenges import BOSSES, CHALLENGES
 
-BIG_O_CHOICES = ["O(1)", "O(log n)", "O(√n)", "O(n)", "O(n²)"]
+# Each cost, and what happens to the steps when n gets 4 times bigger.
+BIG_O = {
+    "O(1)": "the steps stay the same",
+    "O(log n)": "the steps go up by the same small amount each time",
+    "O(√n)": "the steps double",
+    "O(n)": "the steps get 4 times bigger",
+    "O(n²)": "the steps get 16 times bigger",
+}
+BIG_O_CHOICES = list(BIG_O)
+
+BIG_O_HELP = """BIG O, IN PLAIN WORDS
+Big O doesn't say how fast your code is. It says how the work GROWS when the
+input grows. n is the size of the input.
+
+When n gets 4 times bigger:
+""" + "\n".join(f"  {name:<10} {effect}" for name, effect in BIG_O.items()) + """
+
+In your code, look for:
+  no loop at all                          usually O(1)
+  a loop that halves what's left          O(log n)
+  a loop that stops at the square root    O(√n)
+  a loop over everything                  O(n)
+  a loop over everything, inside another  O(n²)
+
+Only the shape matters, so 3n + 5 steps is still just O(n).
+Beware: built-ins like sum() and sorted() have loops hidden inside them."""
 
 
 def clock_text(seconds):
@@ -27,6 +52,7 @@ class Mentor:
         self.boss = None  # the boss being fought
         self.riddles = []  # riddles still to come in the fight
         self.question = None  # the challenge whose Big-O was just asked
+        self.growth = []  # [n, steps] pairs measured from the player's last answer
 
     def talk(self):
         lines = ['The mentor looks up. "Pick a challenge. The clock starts when you do."', ""]
@@ -107,6 +133,7 @@ class Mentor:
 
         self.challenge = None
         self.question = challenge
+        self.growth = result.growth
         return f"{self.win_text(challenge.id, elapsed)}\n\n{self.ask()}"
 
     def win_text(self, key, elapsed):
@@ -145,17 +172,33 @@ class Mentor:
         self.boss = None
         self.riddles = []
 
+    def growth_text(self):
+        if not self.growth:
+            return ""
+        rows = "\n".join(f"  n = {n:<8,} {steps:>6,} step{'' if steps == 1 else 's'}" for n, steps in self.growth)
+        return f"I counted the lines your code ran as n got about 4 times bigger each time:\n{rows}\n\n"
+
     def ask(self):
         choices = "\n".join(f"  answer {i}   {choice}" for i, choice in enumerate(BIG_O_CHOICES, 1))
-        return f"One question. As n grows, how does the work in a good answer grow?\n{choices}"
+        return (
+            f"{self.growth_text()}How does the work in a good answer grow?\n{choices}\n"
+            "Not sure? Type 'big o' for a plain guide."
+        )
 
     def answer(self, choice):
         if not self.question:
             return "Nobody asked you anything."
         if choice not in [str(i) for i in range(1, len(BIG_O_CHOICES) + 1)]:
             return self.ask()
-        if BIG_O_CHOICES[int(choice) - 1] != self.question.big_o:
-            return "Not quite. If n doubles, how much extra work is there? Try again."
-        big_o = self.question.big_o
+        guess = BIG_O_CHOICES[int(choice) - 1]
+        if guess != self.question.big_o:
+            return (
+                f"Not quite. {guess} would mean that when n gets 4 times bigger, {BIG_O[guess]}.\n"
+                "Does that match your code? Try again, or type 'big o' for a plain guide."
+            )
+        text = (
+            f"Yes, {guess}: when n gets 4 times bigger, {BIG_O[guess]}.\n"
+            f"{self.question.why}\nNow say why in your own words, out loud."
+        )
         self.question = None
-        return f"Yes, {big_o}. Now say why, out loud, in one sentence."
+        return text

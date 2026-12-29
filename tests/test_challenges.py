@@ -18,6 +18,8 @@ class ChallengeTests(unittest.TestCase):
     def test_big_o_answer_is_one_of_the_choices(self):
         for challenge in CHALLENGES.values():
             self.assertIn(challenge.big_o, BIG_O_CHOICES)
+            self.assertTrue(challenge.why)
+            self.assertGreater(len(challenge.growth), 2)
 
 
 if __name__ == "__main__":

@@ -15,6 +15,10 @@ class CheckerTests(unittest.TestCase):
     def test_right_answer_passes_even_if_it_prints(self):
         self.assertTrue(self.check("def double(n):\n    print('hi')\n    return n * 2").passed)
 
+    def test_a_pass_reports_how_the_steps_grow(self):
+        flat = self.check("def double(n):\n    m = n * 2\n    return m")
+        self.assertEqual(flat.growth, [[10, 2], [40, 2], [160, 2]])
+
     def test_wrong_answer_shows_the_case(self):
         result = self.check("def double(n):\n    return n + 1")
         self.assertEqual(result.status, "wrong")

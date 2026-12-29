@@ -59,7 +59,7 @@ Plain, predictable code. The same answer always gets the same result.
 - **Efficiency** - count steps as the input grows, so an O(n²) answer fails an O(n log n) challenge
 - **Time limit** - each answer runs in its own process, so an infinite loop can't freeze the game
 
-Code can't judge a spoken explanation or a system design. For those, the player picks the Big-O from a list, then marks themselves against a checklist.
+Code can't judge a spoken explanation or a system design. For those, the player sees how their own step count grew, picks the Big-O from a list, then marks themselves against a checklist.
 
 ## The hook - addictive to get good
 

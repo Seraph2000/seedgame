@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-from mentor import Mentor
+from mentor import BIG_O_HELP, Mentor
 from parser import parse
 from player import Player
 from progress import Progress
@@ -17,6 +17,7 @@ HELP = """Commands:
   try <name>     start a challenge, and the clock
   boss           fight the Stage 1 boss
   check          check your answer
+  big o          a plain guide to Big O
   give up        stop the current attempt
   help           show this list
   quit           stop playing"""
@@ -46,6 +47,8 @@ class Game:
             return self.mentor.check()
         elif (verb, rest) == ("give", "up"):
             return self.mentor.give_up()
+        elif (verb, rest) == ("big", "o"):
+            return BIG_O_HELP
         elif verb == "answer":
             return self.mentor.answer(rest)
         elif verb == "help":

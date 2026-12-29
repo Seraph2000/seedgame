@@ -79,8 +79,9 @@ class MentorTests(unittest.TestCase):
         self.assertEqual(self.mentor.progress.best, {})
 
     def test_big_o_question(self):
-        self.solve(10)
-        self.assertIn("Not quite", self.mentor.answer("4"))
+        self.result = Result("pass", "", [[1000, 3], [4000, 3]])
+        self.assertIn("4,000", self.solve(10))
+        self.assertIn("O(n) would mean", self.mentor.answer("4"))
         self.assertIn("answer 1", self.mentor.answer("banana"))
         self.assertIn("Yes, O(1)", self.mentor.answer("1"))
 

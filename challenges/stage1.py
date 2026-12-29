@@ -56,6 +56,8 @@ CHALLENGES = [
         random_args=lambda rng: (rng.randint(1, 10_000),),
         skill="conditions and remainders",
         big_o="O(1)",
+        why="There is no loop. A big number takes the same few checks as a small one.",
+        growth=(1001, 4001, 16001, 64001),
     ),
     Challenge(
         id="halvings",
@@ -71,6 +73,11 @@ CHALLENGES = [
         random_args=lambda rng: (rng.randint(1, 1_000_000),),
         skill="loops that shrink the problem",
         big_o="O(log n)",
+        why=(
+            "Every step throws away half of what's left, so making n 4 times bigger\n"
+            "costs only 2 more halvings."
+        ),
+        growth=(1000, 4000, 16000, 64000),
         step_limit=StepLimit((1_000_000_000,), 29, 500),
     ),
     Challenge(
@@ -88,6 +95,8 @@ CHALLENGES = [
         random_args=lambda rng: (rng.randint(0, 2_000),),
         skill="replacing a loop with a formula",
         big_o="O(1)",
+        why="A formula does the same bit of arithmetic however tall the staircase is.",
+        growth=(1000, 4000, 16000, 64000),
         step_limit=StepLimit((1_000_000,), 500_000_500_000, 100),
     ),
     Challenge(
@@ -104,6 +113,11 @@ CHALLENGES = [
         random_args=lambda rng: (rng.randint(1, 3_000),),
         skill="stopping a loop early",
         big_o="O(√n)",
+        why=(
+            "Divisors come in pairs, like 3 x 12 = 36, and one of each pair is never\n"
+            "bigger than the square root. So you can stop looking there."
+        ),
+        growth=(1009, 4001, 16001, 64007),  # primes, so the search never stops early
         step_limit=StepLimit((1_000_000_007,), True, 400_000),
     ),
 ]
