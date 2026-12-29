@@ -9,6 +9,8 @@ There is no framework and no AI in the game. Answers are checked by ordinary cod
 - Beginners who want computer science foundations, not only syntax
 - Developers preparing for timed technical interviews, or shaking off interview rust
 
+It's a learning tool for people. It is not for training, evaluating or benchmarking AI models.
+
 ## Status
 
 Milestones 1-4 of 10 are done. You can walk around three rooms, solve four timed challenges, save your personal bests and fight the first boss. What's next is in `ROADMAP.md`.
