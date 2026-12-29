@@ -82,7 +82,7 @@ Ten milestones, each planned at 4-6 hours (40-60 hours in total). The hours are 
 
 | # | Milestone | Done when |
 |---|-----------|-----------|
-| 1 | **The world works** - parser wired in, location bug fixed | You can walk around, and `who am i` names the right room |
+| 1 ✓ | **The world works** - parser wired in, location bug fixed | You can walk around, and `who am i` names the right room |
 | 2 | **The checker** - run a player's answer in its own process with a time limit | Right, wrong, crashing and never-ending answers are all reported correctly |
 | 3 | **Tougher checks** - edge cases, random cases, step counting | A correct but too-slow answer fails, and says why |
 | 4 | **The mentor** - scripted NPC, timer, saved personal bests, first mini-boss | You can beat the Stage 1 mini-boss and see your time next session |
@@ -109,12 +109,12 @@ After v1.0: the degree track, then the later layers below.
 **Concepts:** classes, `__init__`, self, methods, multi-file imports
 **CS foundation:** state, objects and references, abstraction
 
-### Stage 3 - The world
+### Stage 3 - The world ✓
 **File:** `world.py`
 **Concepts:** dictionaries, lists, Room class, state change (player moves between rooms)
 **CS foundation:** hash maps vs lists (O(1) vs O(n) lookup), graphs (rooms are nodes, exits are edges)
 
-### Stage 4 - The parser
+### Stage 4 - The parser ✓
 **File:** `parser.py`
 **Concepts:** string splitting, multi-word commands ("go north"), returning structured data
 **CS foundation:** string processing, tokenising, two pointers

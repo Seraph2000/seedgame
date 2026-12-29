@@ -21,7 +21,9 @@ You need Python 3. Nothing else to install.
 python main.py
 ```
 
-Commands: `look`, `go north`, `go south`, `who am i`, `quit`.
+Type `help` in the game to see the commands.
+
+Run the tests with `python -m unittest`.
 
 ## Tech spec
 
@@ -32,9 +34,9 @@ Commands: `look`, `go north`, `go south`, `who am i`, `quit`.
 | File | Job |
 |------|-----|
 | `main.py` | Game loop: reads a command, updates the game, prints the result |
-| `player.py` | `Player`: name, location, description |
+| `player.py` | `Player`: name, current room, movement |
 | `world.py` | `Room` and `build_world()`: rooms are linked through an `exits` dictionary, forming a graph |
-| `parser.py` | `parse()`: turns `"go north"` into `("go", "north")`. Not yet used by `main.py` |
+| `parser.py` | `parse()`: turns `"go north"` into `("go", "north")`. |
 
 **Planned**
 

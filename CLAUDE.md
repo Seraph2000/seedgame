@@ -27,11 +27,11 @@ See ROADMAP.md for full vision and stage breakdown.
 - Celebrate personal bests; never punish a missed day
 
 ## Current state
-- `main.py` - game loop, input handling, conditionals, f-strings
-- `player.py` - Player class with __init__, self, describe() method
-- `world.py` - Room class, two connected rooms, exits dictionary (Stage 3 code, lesson not written)
-- `parser.py` - parse() returns (verb, rest); not yet used by `main.py`
-- Known bug, left as an exercise: `player.location` never changes when the player moves
+- `main.py` - Game class (handle() takes a command, returns text) and the input loop
+- `player.py` - Player class: name, current room, go(), describe()
+- `world.py` - Room class, two connected rooms, exits dictionary
+- `parser.py` - parse() returns (verb, rest)
+- `tests/` - run with `python -m unittest`
 - `ROADMAP.md` - milestones, stages, lessons and drills
 - `README.md` - what it is, how to run it, tech spec
 
@@ -44,7 +44,7 @@ See ROADMAP.md for full vision and stage breakdown.
 - from X import Y
 
 ## Next up
-- Milestone 1 in `ROADMAP.md`: wire `parse()` into `main.py`, and fix the location bug
+- The first unticked milestone in `ROADMAP.md`
 
 ## Architecture principles
 - Each new file = a new concept layer
