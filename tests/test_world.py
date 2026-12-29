@@ -13,7 +13,7 @@ class ParserTests(unittest.TestCase):
 
 class WalkingTests(unittest.TestCase):
     def setUp(self):
-        self.game = Game("Ada")
+        self.game = Game("Ada", mentor=None)
 
     def test_who_am_i_follows_the_player(self):
         self.assertIn("dark room", self.game.handle("who am i"))
@@ -30,6 +30,11 @@ class WalkingTests(unittest.TestCase):
         self.assertIn("Go where", self.game.handle("go"))
         self.assertIn("Nothing happens", self.game.handle("dance"))
         self.assertIn("help", self.game.handle(""))
+
+    def test_mentor_only_answers_in_the_training_hall(self):
+        self.assertIn("isn't here", self.game.handle("talk"))
+        self.game.handle("go north")
+        self.assertIn("mentor is here", self.game.handle("go east"))
 
     def test_quit_stops_the_game(self):
         self.game.handle("quit")

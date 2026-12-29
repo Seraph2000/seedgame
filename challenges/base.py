@@ -20,5 +20,15 @@ class Challenge:
     cases: list  # (arguments, expected result) pairs, edge cases included
     slow: Callable  # obviously correct, however slow: random cases are compared with it
     random_args: Callable  # takes a random.Random, returns one set of arguments
-    big_o: str  # the cost of a good answer
+    skill: str  # what it practises, in plain words
+    big_o: str = None  # the cost of a good answer; boss riddles don't ask
     step_limit: StepLimit = None  # leave out if any correct answer is fast enough
+
+
+@dataclass
+class Boss:
+    id: str
+    title: str
+    riddles: list  # the pool of challenges to draw from
+    rounds: int  # how many are drawn for one fight
+    seconds: int

@@ -63,11 +63,11 @@ def check(answer_path, challenge_id, time_limit=TIME_LIMIT, registry="challenges
 def main():
     if len(sys.argv) != 3:
         sys.exit("Usage: python checker.py <challenge id> <answer file>")
-    from challenges import CHALLENGES
+    from challenges import ALL
 
     challenge_id, answer_path = sys.argv[1:]
-    if challenge_id not in CHALLENGES:
-        sys.exit(f"No challenge called {challenge_id}. Choose from: {', '.join(CHALLENGES)}")
+    if challenge_id not in ALL:
+        sys.exit(f"No challenge called {challenge_id}. Choose from: {', '.join(ALL)}")
     result = check(answer_path, challenge_id)
     print(f"{result.status.upper()}: {result.message}")
     sys.exit(0 if result.passed else 1)

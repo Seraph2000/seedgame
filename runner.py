@@ -152,7 +152,7 @@ def main():
         with open(result_path, "w", encoding="utf-8") as file:
             json.dump({"status": status, "message": message}, file)
 
-    challenge = importlib.import_module(registry).CHALLENGES[challenge_id]
+    challenge = importlib.import_module(registry).ALL[challenge_id]
     try:
         check(answer_path, challenge, lambda doing: write("running", doing))
     except Failed as failure:

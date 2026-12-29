@@ -85,7 +85,7 @@ Ten milestones, each planned at 4-6 hours (40-60 hours in total). The hours are 
 | 1 ✓ | **The world works** - parser wired in, location bug fixed | You can walk around, and `who am i` names the right room |
 | 2 ✓ | **The checker** - run a player's answer in its own process with a time limit | Right, wrong, crashing and never-ending answers are all reported correctly |
 | 3 ✓ | **Tougher checks** - edge cases, random cases, step counting | A correct but too-slow answer fails, and says why |
-| 4 | **The mentor** - scripted NPC, timer, saved personal bests, first mini-boss | You can beat the Stage 1 mini-boss and see your time next session |
+| 4 ✓ | **The mentor** - scripted NPC, timer, saved personal bests, first mini-boss | You can beat the Stage 1 mini-boss and see your time next session |
 | 5 | **Stacks and strings** - undo, bracket spells | Steps 6.1-6.2 are playable |
 | 6 | **Search, sort, hash maps** - loot and inscriptions | Steps 6.3-6.4 are playable |
 | 7 | **Mazes** - recursion, depth-first and breadth-first search | Steps 6.5-6.6 are playable, and mastering BFS unlocks the compass |

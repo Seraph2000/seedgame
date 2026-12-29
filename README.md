@@ -2,7 +2,7 @@
 
 A Python coding gym disguised as a text adventure. It teaches algorithms and computer science by having you build things the game needs, from a blank file.
 
-There is no framework and no AI in the game. Answers will be checked by ordinary code: test cases, random inputs, step counts and time limits.
+There is no framework and no AI in the game. Answers are checked by ordinary code: test cases, random inputs, step counts and time limits.
 
 ## Who it's for
 
@@ -11,7 +11,7 @@ There is no framework and no AI in the game. Answers will be checked by ordinary
 
 ## Status
 
-Early days. You can walk between two rooms, and check answers to the first challenges with `python checker.py halvings my_answer.py`. What's next is in `ROADMAP.md`.
+Milestones 1-4 of 10 are done. You can walk around three rooms, solve four timed challenges, save your personal bests and fight the first boss. What's next is in `ROADMAP.md`.
 
 ## Run it
 
@@ -21,7 +21,9 @@ You need Python 3. Nothing else to install.
 python main.py
 ```
 
-Type `help` in the game to see the commands.
+The mentor is in the training hall: `go north`, then `go east`, then `talk`. Pick a challenge with `try halvings`. The game makes a blank file for you: write your answer there in any editor, save it, then type `check`.
+
+Type `help` to see every command.
 
 Run the tests with `python -m unittest`.
 
@@ -42,12 +44,10 @@ Run the tests with `python -m unittest`.
 | `runner.py` | The code inside that process: loads the answer, tries fixed and random cases, counts steps, reports back through a file |
 | `challenges/` | One module per stage, collected in a registry: each challenge has a story, test cases, a slow but correct solution to compare with, and a step limit |
 
-**Planned**
+| `mentor.py` | Scripted character who sets challenges, runs the timer and referees boss fights |
+| `progress.py` | Name and personal bests, saved to `save.json` |
 
-| Part | Job | How |
-|------|-----|-----|
-| `mentor.py` | Scripted character who sets challenges | Text and rules, no AI |
-| Timer and progress | Personal bests, belts, review dates | `time.perf_counter`, saved as JSON |
+**Planned:** belts, skills that rust and come back for review, and the algorithms track. See `ROADMAP.md`.
 
 **Design rules**
 

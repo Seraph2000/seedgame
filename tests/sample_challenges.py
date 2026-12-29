@@ -2,7 +2,7 @@
 
 from challenges.base import Challenge, StepLimit
 
-CHALLENGES = {
+ALL = {
     "double": Challenge(
         id="double",
         title="Double",
@@ -11,6 +11,7 @@ CHALLENGES = {
         cases=[((0,), 0), ((1,), 2), ((4,), 8)],
         slow=lambda n: n + n,
         random_args=lambda rng: (rng.randint(0, 1000),),
+        skill="doubling",
         big_o="O(1)",
         step_limit=StepLimit((100_000,), 200_000, 50),
     )

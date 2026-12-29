@@ -34,6 +34,8 @@ See ROADMAP.md for full vision and stage breakdown.
 - `checker.py` - check() runs an answer in a separate process and returns a Result
 - `runner.py` - the code inside that process
 - `challenges/` - Challenge dataclass in `base.py`, one module per stage, registry in `__init__.py`
+- `mentor.py` - Mentor: challenges, timer, boss fights, Big-O question. Clock, checker and randomness are passed in, so tests can fake them
+- `progress.py` - personal bests in `save.json` (gitignored)
 - `tests/` - run with `python -m unittest`
 - `ROADMAP.md` - milestones, stages, lessons and drills
 - `README.md` - what it is, how to run it, tech spec

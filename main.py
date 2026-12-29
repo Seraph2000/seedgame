@@ -1,18 +1,31 @@
+import sys
+from pathlib import Path
+
+from mentor import Mentor
 from parser import parse
 from player import Player
+from progress import Progress
 from world import build_world
+
+HERE = Path(__file__).parent
 
 HELP = """Commands:
   look           describe the room
   go <direction> move, e.g. go north
   who am i       remember yourself
+  talk           ask the mentor for the list of challenges
+  try <name>     start a challenge, and the clock
+  boss           fight the Stage 1 boss
+  check          check your answer
+  give up        stop the current attempt
   help           show this list
   quit           stop playing"""
 
 
 class Game:
-    def __init__(self, name):
+    def __init__(self, name, mentor):
         self.player = Player(name, build_world())
+        self.mentor = mentor
         self.running = True
 
     def handle(self, command):
@@ -27,6 +40,14 @@ class Game:
             return self.go(rest)
         elif (verb, rest) == ("who", "am i"):
             return self.player.describe()
+        elif verb in ("talk", "try", "boss"):
+            return self.ask_mentor(verb, rest)
+        elif verb == "check":
+            return self.mentor.check()
+        elif (verb, rest) == ("give", "up"):
+            return self.mentor.give_up()
+        elif verb == "answer":
+            return self.mentor.answer(rest)
         elif verb == "help":
             return HELP
         elif verb == "quit":
@@ -42,14 +63,31 @@ class Game:
             return self.player.room.describe()
         return f"There is no exit to the {direction}."
 
+    def ask_mentor(self, verb, rest):
+        if not self.player.room.has_mentor:
+            return "Your voice echoes. The mentor isn't here."
+        if verb == "try":
+            return self.mentor.start(rest)
+        if verb == "boss":
+            return self.mentor.fight()
+        return self.mentor.talk()
+
 
 def main():
+    # Some Windows terminals can't show symbols like √: print "?" instead of crashing.
+    sys.stdout.reconfigure(errors="replace")
+
     print("You wake up in a dark room.")
     print("You can't remember how you got there.")
 
     try:
-        name = input("What is your name? ").strip() or "Nobody"
-        game = Game(name)
+        progress = Progress(HERE / "save.json")
+        if progress.name:
+            print(f"Welcome back, {progress.name}.")
+        else:
+            progress.name = input("What is your name? ").strip() or "Nobody"
+            progress.save()
+        game = Game(progress.name, Mentor(progress, HERE / "answers"))
         print("Type 'help' to see what you can do.")
 
         while game.running:
