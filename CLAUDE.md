@@ -11,7 +11,7 @@ See ROADMAP.md for full vision and stage breakdown.
 - Nothing confidential or private is ever committed or pushed. Private notes live in `private/` (gitignored)
 
 ## Two kinds of code
-- **The gym** (world, checker, mentor, challenges) can be written with Claude Code
+- **The gym** is the world, checker, mentor and challenges
 - **The learner's answers** (`answers/`, `my_game/`) are theirs alone: the teaching rules below apply
 
 ## Teaching rules
@@ -29,7 +29,7 @@ See ROADMAP.md for full vision and stage breakdown.
 ## Current state
 - `main.py` - Game class (handle() takes a command, returns text) and the input loop
 - `player.py` - Player class: name, current room, go(), describe()
-- `world.py` - Room class, two connected rooms, exits dictionary
+- `world.py` - Room class, three connected rooms, exits dictionary
 - `parser.py` - parse() returns (verb, rest)
 - `checker.py` - check() runs an answer in a separate process and returns a Result
 - `runner.py` - the code inside that process

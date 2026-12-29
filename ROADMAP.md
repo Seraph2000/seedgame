@@ -8,7 +8,7 @@ Every new concept becomes a new feature in a world you can see change.
 ## Purpose
 Learn to be a software engineer by doing:
 1. **Algorithms and computer science** - from day 1, understood inside out because the game needs them
-2. **Fluency** - manual coding muscle memory, up to timed technical screens (Toptal-style)
+2. **Fluency** - manual coding muscle memory, up to timed technical screens
 3. **Real-world engineering** - grow the seed into a deployed web app, learning architecture, testing and deployment along the way
 
 ---
@@ -199,7 +199,6 @@ The rest of an informal CS degree, also taught by building. Not yet scheduled in
 ## Platform vision
 
 **Target audience:** Everyone - adaptive difficulty from complete beginner to advanced.
-Market gap: affordable, effective advanced-level coding practice. Nothing good exists at low cost.
 
 **Aesthetic:** Conway's Game of Life - black on white, pure text, no decoration.
 Complexity emerges from simple rules. The interface gets out of the way.
